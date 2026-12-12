@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس نظرية فيثاغورس - رياضيات ثاني متوسط</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0d9488;
+            --accent: #f59e0b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding-bottom: 50px;
+        }
+
+        /* الواجهة العلوية */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0d9488 100%);
+            color: white;
+            padding: 45px 20px 65px;
+            text-align: center;
+            position: relative;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.25);
+        }
+
+        .badge-subject {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header p.subtitle {
+            font-size: 1.15rem;
+            color: #e2e8f0;
+            max-width: 650px;
+            margin: 0 auto 22px;
+        }
+
+        .student-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: -30px auto 0;
+            padding: 0 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* شريط التنقل السريع */
+        .nav-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--card);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 28px;
+        }
+
+        .nav-pills a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 12px;
+            transition: 0.25s;
+            background: #eff6ff;
+        }
+
+        .nav-pills a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* البطاقات */
+        .section-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .section-title span.num {
+            background: var(--primary);
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* صندوق القانون */
+        .formula-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+            border: 2px solid var(--primary-light);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .formula-main {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 1px;
+            margin: 10px 0;
+            direction: ltr;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.9rem; }
+            .student-card { font-size: 0.95rem; padding: 10px 18px; }
+        }
+
+        /* الرسم الهندسي */
+        .svg-container {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .terms-list {
+            list-style: none;
+        }
+
+        .terms-list li {
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-right: 4px solid var(--secondary);
+        }
+
+        /* الأمثلة المحلولة */
+        .example-box {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .example-header {
+            font-weight: 800;
+            color: var(--secondary);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .steps {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-top: 10px;
+            border-right: 4px solid var(--accent);
+            font-weight: 500;
+        }
+
+        .math-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: 700;
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* ثلاثيات فيثاغورس */
+        .triples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .triple-chip {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            direction: ltr;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        /* الحاسبة التفاعلية */
+        .calc-box {
+            background: #f8fafc;
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .calc-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 15px 0;
+        }
+
+        .calc-inputs select, .calc-inputs input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #172554;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: var(--secondary);
+        }
+
+        .btn-accent:hover {
+            background: #0f766e;
+        }
+
+        .calc-result {
+            margin-top: 15px;
+            padding: 14px;
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #065f46;
+            display: none;
+        }
+
+        /* قسم الاختبار التفاعلي */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary-light));
+            transition: width 0.4s ease;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #cbd5e1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: #eff6ff;
+        }
+
+        .option-btn.correct {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .feedback-msg {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .score-box {
+            display: none;
+            text-align: center;
+            background: linear-gradient(135deg, #1e3a8a, #0d9488);
+            color: white;
+            padding: 32px 20px;
+            border-radius: 20px;
+            margin-top: 25px;
+        }
+
+        .score-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 4px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 0 auto 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge-subject">📘 مادة الرياضيات | الصف الثاني المتوسط - الفصل الدراسي الأول</div>
+        <h1>درس: نظرية فيثاغورس (2-5)</h1>
+        <p class="subtitle">شرح تفاعلي شامل للمفاهيم والقوانين والأمثلة المحلولة مدعوماً بحاسبة هندسية واختبار تقييمي</p>
+        <div class="student-card">
+            <span>🎓 عمل الطالب: سليمان فراس الناصري</span>
+            <span>|</span>
+            <span>الصف: الثاني متوسط - هـ</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- التنقل السريع -->
+        <nav class="nav-pills">
+            <a href="#concept">1. مفهوم النظرية</a>
+            <a href="#examples">2. أمثلة محلولة</a>
+            <a href="#converse">3. عكس النظرية</a>
+            <a href="#calculator">4. الحاسبة التفاعلية</a>
+            <a href="#quiz">5. الاختبار التفاعلي (10 أسئلة)</a>
+        </nav>
+
+        <!-- القسم 1: مفهوم النظرية -->
+        <section id="concept" class="section-card">
+            <h2 class="section-title"><span class="num">1</span> ما هي نظرية فيثاغورس؟</h2>
+            <p>تصف <strong>نظرية فيثاغورس</strong> العلاقة بين أطوال الأضلاع في <strong>المثلث القائم الزاوية</strong> فقط (أي المثلث الذي إحدى زواياه تساوي ٩٠°).</p>
+
+            <div class="formula-box">
+                <div><strong>نص النظرية:</strong> في المثلث القائم الزاوية، مربع طول الوتر يساوي مجموع مربعي طولي ساقيه.</div>
+                <div class="formula-main">جـ² = أ² + ب²</div>
+                <div style="color: var(--muted); font-weight: 700;">حيث (جـ) هو طول الوتر، و (أ ، ب) هما طولا الساقين</div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <h3 style="margin-bottom: 12px; color: var(--primary);">مكونات المثلث القائم الزاوية:</h3>
+                    <ul class="terms-list">
+                        <li><strong>الوتر (جـ):</strong> هو الضلع المقابل للزاوية القائمة (٩٠°)، وهو <u>أطول أضلاع المثلث</u> دائماً.</li>
+                        <li><strong>الساقان (أ ، ب):</strong> هما الضلعان اللذان يشكلان الزاوية القائمة.</li>
+                        <li><strong>الزاوية القائمة:</strong> زاوية قياسها ٩٠° ويرمز لها بمربع صغير عند رأس الزاوية.</li>
+                    </ul>
+                </div>
+
+                <div class="svg-container">
+                    <svg width="260" height="220" viewBox="0 0 260 220">
+                        <!-- المثلث القائم -->
+                        <polygon points="50,30 50,170 210,170" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3"/>
+                        <!-- علامة الزاوية القائمة -->
+                        <polyline points="50,150 70,150 70,170" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                        <!-- التسميات -->
+                        <text x="22" y="105" fill="#1e3a8a" font-weight="bold" font-size="16">ساق (أ)</text>
+                        <text x="115" y="195" fill="#1e3a8a" font-weight="bold" font-size="16">ساق (ب)</text>
+                        <text x="135" y="90" fill="#0d9488" font-weight="bold" font-size="17">الوتر (جـ)</text>
+                        <text x="76" y="162" fill="#dc2626" font-weight="bold" font-size="13">٩٠°</text>
+                    </svg>
+                    <div style="font-size: 0.9rem; color: var(--muted); font-weight: 700;">الوتر (جـ) يقابل الزاوية القائمة دائماً</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 2: أمثلة محلولة -->
+        <section id="examples" class="section-card">
+            <h2 class="section-title"><span class="num">2</span> أمثلة محلولة (الحالتان الأساسيتان)</h2>
+
+            <div class="example-box">
+                <div class="example-header">📌 الحالة الأولى: إيجاد طول الوتر المجهول (جـ)</div>
+                <p><strong>مثال (١):</strong> أوجد طول الوتر (جـ) في مثلث قائم الزاوية طولا ساقيه ٦ سم و ٨ سم.</p>
+                <div class="steps">
+                    <div>١) نكتب الصيغة: <span class="math-ltr">جـ² = أ² + ب²</span></div>
+                    <div>٢) نعوض بقيمتي الساقين: <span class="math-ltr">جـ² = ٦² + ٨²</span></div>
+                    <div>٣) نوجد التربيع ونجمع: <span class="math-ltr">جـ² = ٣٦ + ٦٤ = ١٠٠</span></div>
+                    <div>٤) نأخذ الجذر التربيعي للطرفين: <span class="math-ltr">جـ = √١٠٠ = ١٠ سم</span></div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-header">📌 الحالة الثانية: إيجاد طول أحد الساقين المجهول (أ أو ب)</div>
+                <p><strong>مثال (٢):</strong> مثلث قائم الزاوية طول وتره ١٣ م، وطول أحد ساقيه ١٢ م. أوجد طول الساق الآخر (ب).</p>
+                <div class="steps">
+                    <div>١) نكتب الصيغة: <span class="math-ltr">جـ² = أ² + ب²</span></div>
+                    <div>٢) نعوض بالوتر والساق المعلوم: <span class="math-ltr">١٣² = ١٢² + ب²</span></div>
+                    <div>٣) نوجد التربيع: <span class="math-ltr">١٦٩ = ١٤٤ + ب²</span></div>
+                    <div>٤) نطرح ١٤٤ من الطرفين: <span class="math-ltr">ب² = ١٦٩ - ١٤٤ = ٢٥</span></div>
+                    <div>٥) نأخذ الجذر التربيعي: <span class="math-ltr">ب = √٢٥ = ٥ م</span></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <strong style="color: var(--primary);">💡 ثلاثيات فيثاغورس الشهيرة (تساعدك في الحل السريع):</strong>
+                <div class="triples-grid">
+                    <div class="triple-chip">( 3 , 4 , 5 )</div>
+                    <div class="triple-chip">( 6 , 8 , 10 )</div>
+                    <div class="triple-chip">( 5 , 12 , 13 )</div>
+                    <div class="triple-chip">( 8 , 15 , 17 )</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 3: عكس نظرية فيثاغورس -->
+        <section id="converse" class="section-card">
+            <h2 class="section-title"><span class="num">3</span> عكس نظرية فيثاغورس</h2>
+            <p>تُستخدم <strong>عكس نظرية فيثاغورس</strong> لتحديد ما إذا كان المثلث المعطى أطوال أضلاعه الثلاثة <strong>قائم الزاوية أم لا</strong>.</p>
+            <div class="example-box" style="margin-top: 14px;">
+                <div class="example-header">🔍 مثال (٣): هل المثلث الذي أطوال أضلاعه ٩ سم ، ١٢ سم ، ١٥ سم قائم الزاوية؟</div>
+                <div class="steps">
+                    <div>• نحدد أطول ضلع ليكون هو الوتر المفترض (<span class="math-ltr">جـ = ١٥</span>).</div>
+                    <div>• نختبر العلاقة: هل <span class="math-ltr">١٥² = ٩² + ١٢²</span> ؟</div>
+                    <div>• الطرف الأيمن: <span class="math-ltr">١٥² = ٢٢٥</span></div>
+                    <div>• الطرف الأيسر: <span class="math-ltr">٩² + ١٢² = ٨١ + ١٤٤ = ٢٢٥</span></div>
+                    <div>✅ بما أن الطرفين متساويان (<span class="math-ltr">٢٢٥ = ٢٢٥</span>)، إذن <strong>نعم، المثلث قائم الزاوية</strong>.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 4: الحاسبة التفاعلية -->
+        <section id="calculator" class="section-card">
+            <h2 class="section-title"><span class="num">4</span> حاسبة فيثاغورس التفاعلية</h2>
+            <p>اختر الضلع المجهول وأدخل القيم المعلومة لحساب الناتج مع خطوات الحل فوراً:</p>
+            <div class="calc-box">
+                <div class="calc-inputs">
+                    <select id="calcMode" onchange="updatePlaceholders()">
+                        <option value="hyp">إيجاد الوتر (جـ)</option>
+                        <option value="leg">إيجاد أحد الساقين (ب)</option>
+                    </select>
+                    <input type="number" id="val1" placeholder="أدخل طول الساق الأول (أ)" min="0.1" step="any">
+                    <input type="number" id="val2" placeholder="أدخل طول الساق الثاني (ب)" min="0.1" step="any">
+                    <button class="btn btn-accent" onclick="calculatePythagoras()">احسب الناتج</button>
+                </div>
+                <div id="calcResult" class="calc-result"></div>
+            </div>
+        </section>
+
+        <!-- القسم 5: الاختبار التفاعلي -->
+        <section id="quiz" class="section-card">
+            <div class="quiz-header">
+                <h2 class="section-title" style="border:none; margin:0; padding:0;"><span class="num">5</span> الاختبار التفاعلي (10 أسئلة)</h2>
+                <span id="progressText" style="font-weight: 800; color: var(--primary);">تمت الإجابة على 0 من 10</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progressBar" class="progress-bar-fill"></div>
+            </div>
+
+            <div id="quizContainer"></div>
+
+            <div id="scoreBox" class="score-box">
+                <div class="score-circle" id="finalScoreText">0/10</div>
+                <h3 id="scoreTitle" style="font-size: 1.6rem; margin-bottom: 8px;">نتيجة الاختبار</h3>
+                <p id="scoreDesc" style="margin-bottom: 18px; font-size: 1.1rem;"></p>
+                <button class="btn" style="background: #f59e0b;" onclick="resetQuiz()">إعادة الاختبار من جديد 🔄</button>
+            </div>
+        </section>
+
+        <footer>
+            تصميم وبرمجة الطالب: سليمان فراس الناصري — الصف الثاني متوسط (هـ) — مادة الرياضيات
+        </footer>
+    </div>
+
+    <script>
+        // منطق الحاسبة التفاعلية
+        function updatePlaceholders() {
+            const mode = document.getElementById('calcMode').value;
+            const v1 = document.getElementById('val1');
+            const v2 = document.getElementById('val2');
+            document.getElementById('calcResult').style.display = 'none';
+            if (mode === 'hyp') {
+                v1.placeholder = 'أدخل طول الساق الأول (أ)';
+                v2.placeholder = 'أدخل طول الساق الثاني (ب)';
+            } else {
+                v1.placeholder = 'أدخل طول الوتر (جـ) - الأكبر';
+                v2.placeholder = 'أدخل طول الساق المعلوم (أ)';
+            }
+        }
+
+        function calculatePythagoras() {
+            const mode = document.getElementById('calcMode').value;
+            const a = parseFloat(document.getElementById('val1').value);
+            const b = parseFloat(document.getElementById('val2').value);
+            const resBox = document.getElementById('calcResult');
+
+            if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+                resBox.style.display = 'block';
+                resBox.style.background = '#fee2e2';
+                resBox.style.borderColor = '#dc2626';
+                resBox.style.color = '#7f1d1d';
+                resBox.innerHTML = '⚠️ الرجاء إدخال أرقام موجبة صحيحة في كلا الخانتين.';
+                return;
+            }
+
+            resBox.style.display = 'block';
+            resBox.style.background = '#ecfdf5';
+            resBox.style.borderColor = '#10b981';
+            resBox.style.color = '#065f46';
+
+            if (mode === 'hyp') {
+                const c2 = (a * a) + (b * b);
+                const c = Math.sqrt(c2);
+                const formattedC = Number.isInteger(c) ? c : c.toFixed(2);
+                resBox.innerHTML = `
+                    ✅ <strong>خطوات الحل:</strong><br>
+                    جـ² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c2}<br>
+                    طول الوتر (جـ) = √${c2} ≈ <strong>${formattedC}</strong>
+                `;
+            } else {
+                if (a <= b) {
+                    resBox.style.background = '#fee2e2';
+                    resBox.style.borderColor = '#dc2626';
+                    resBox.style.color = '#7f1d1d';
+                    resBox.innerHTML = '⚠️ خطأ رياضي: يجب أن يكون طول الوتر (جـ) أكبر من طول الساق المعلوم!';
+                    return;
+                }
+                const leg2 = (a * a) - (b * b);
+                const leg = Math.sqrt(leg2);
+                const formattedLeg = Number.isInteger(leg) ? leg : leg.toFixed(2);
+                resBox.innerHTML = `
+                    ✅ <strong>خطوات الحل:</strong><br>
+                    ب² = ${a}² - ${b}² = ${a*a} - ${b*b} = ${leg2}<br>
+                    طول الساق المجهول (ب) = √${leg2} ≈ <strong>${formattedLeg}</strong>
+                `;
+            }
+        }
+
+        // بيانات الاختبار التفاعلي (10 أسئلة)
+        const questions = [
+            {
+                q: "١. تنطبق نظرية فيثاغورس فقط على المثلث:",
+                options: ["الحاد الزوايا", "القائم الزاوية", "المنفرج الزاوية", "المتطابق الأضلاع"],
+                answer: 1,
+                explanation: "نظرية فيثاغورس خاصة بالمثلثات قائمة الزاوية فقط."
+            },
+            {
+                q: "٢. يُسمى الضلع المقابل للزاوية القائمة في المثلث القائم الزاوية بـ:",
+                options: ["القاعدة", "الارتفاع", "الوتر", "الساق"],
+                answer: 2,
+                explanation: "الوتر هو الضلع المقابل للزاوية القائمة وهو أطول أضلاع المثلث."
+            },
+            {
+                q: "٣. ما الصيغة الرياضية الصحيحة لنظرية فيثاغورس؟",
+                options: ["جـ = أ + ب", "جـ² = أ² - ب²", "جـ² = أ² + ب²", "أ² = جـ² + ب²"],
+                answer: 2,
+                explanation: "مربع طول الوتر (جـ²) يساوي مجموع مربعي طولي الساقين (أ² + ب²)."
+            },
+            {
+                q: "٤. مثلث قائم الزاوية طولا ساقيه ٣ سم و ٤ سم، فإن طول وتره يساوي:",
+                options: ["٥ سم", "٧ سم", "١٢ سم", "٢٥ سم"],
+                answer: 0,
+                explanation: "جـ² = ٣² + ٤² = ٩ + ١٦ = ٢٥ ⟵ جـ = √٢٥ = ٥ سم."
+            },
+            {
+                q: "٥. إذا كان طول وتر مثلث قائم الزاوية ١٠ م وطول أحد ساقيه ٦ م، فما طول الساق الآخر؟",
+                options: ["٤ م", "٨ م", "١٦ م", "٦٤ م"],
+                answer: 1,
+                explanation: "ب² = ١٠² - ٦² = ١٠٠ - ٣٦ = ٦٤ ⟵ ب = √٦٤ = ٨ م."
+            },
+            {
+                q: "٦. أي من الأطوال التالية تشكل أضلاع مثلث قائم الزاوية؟",
+                options: ["٢ ، ٣ ، ٤", "٤ ، ٥ ، ٦", "٥ ، ١٢ ، ١٣", "٦ ، ٧ ، ٨"],
+                answer: 2,
+                explanation: "لأن ٥² + ١٢² = ٢٥ + ١٤٤ = ١٦٩ وهو يساوي ١٣² (١٦٩)."
+            },
+            {
+                q: "٧. مثلث قائم الزاوية طولا ساقيه ٨ سم و ١٥ سم، فإن طول الوتر يساوي:",
+                options: ["١٧ سم", "٢٣ سم", "١٩ سم", "٢٨٩ سم"],
+                answer: 0,
+                explanation: "جـ² = ٨² + ١٥² = ٦٤ + ٢٢٥ = ٢٨٩ ⟵ جـ = √٢٨٩ = ١٧ سم."
+            },
+            {
+                q: "٨. أسندت سلم طوله ١٣ م إلى حائط رأسي فبعدت قاعدته عن الحائط ٥ م. ما ارتفاع قمة السلم عن الأرض؟",
+                options: ["٨ م", "١٠ م", "١٢ م", "١٨ م"],
+                answer: 2,
+                explanation: "السلم يمثل الوتر (١٣ م)، والبعد يمثل ساقاً (٥ م): الارتفاع = √(١٦٩ - ٢٥) = √١٤٤ = ١٢ م."
+            },
+            {
+                q: "٩. هل المثلث الذي أطوال أضلاعه ٦ سم ، ٧ سم ، ٩ سم قائم الزاوية؟",
+                options: ["نعم، قائم الزاوية", "لا، ليس قائم الزاوية", "قائم إذا كانت الزاوية ٦٠°", "لا يمكن تحديد ذلك"],
+                answer: 1,
+                explanation: "لأن ٦² + ٧² = ٣٦ + ٤٩ = ٨٥، بينما ٩² = ٨١ (غير متساويين)."
+            },
+            {
+                q: "١٠. في مثلث قائم الزاوية، إذا كان أ = ١ سم و ب = ١ سم، فإن جـ² تساوي:",
+                options: ["١", "٢", "٣", "٤"],
+                answer: 1,
+                explanation: "جـ² = ١² + ١² = ١ + ١ = ٢."
+            }
+        ];
+
+        let answeredCount = 0;
+        let score = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            answeredCount = 0;
+            score = 0;
+            updateProgress();
+            document.getElementById('scoreBox').style.display = 'none';
+
+            questions.forEach((item, qIndex) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'question-card';
+                qCard.id = `q-card-${qIndex}`;
+
+                let optionsHTML = '';
+                item.options.forEach((opt, oIndex) => {
+                    optionsHTML += `<button class="option-btn" onclick="checkAnswer(${qIndex}, ${oIndex}, this)">${opt}</button>`;
+                });
+
+                qCard.innerHTML = `
+                    <div class="question-title">${item.q}</div>
+                    <div class="options-grid" id="opts-${qIndex}">${optionsHTML}</div>
+                    <div class="feedback-msg" id="fb-${qIndex}"></div>
+                `;
+                container.appendChild(qCard);
+            });
+        }
+
+        function checkAnswer(qIndex, selectedIndex, btnElement) {
+            const optsContainer = document.getElementById(`opts-${qIndex}`);
+            const buttons = optsContainer.querySelectorAll('.option-btn');
+            const feedback = document.getElementById(`fb-${qIndex}`);
+            const correctIndex = questions[qIndex].answer;
+
+            // تعطيل الأزرار بعد الاختيار
+            buttons.forEach(btn => btn.disabled = true);
+
+            answeredCount++;
+            feedback.style.display = 'block';
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                score++;
+                feedback.style.background = '#dcfce7';
+                feedback.style.color = '#14532d';
+                feedback.innerHTML = `✅ إجابة صحيحة! ${questions[qIndex].explanation}`;
+            } else {
+                btnElement.classList.add('wrong');
+                buttons[correctIndex].classList.add('correct');
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#7f1d1d';
+                feedback.innerHTML = `❌ إجابة خاطئة. ${questions[qIndex].explanation}`;
+            }
+
+            updateProgress();
+
+            if (answeredCount === questions.length) {
+                showFinalScore();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('progressText').innerText = `تمت الإجابة على ${answeredCount} من ${questions.length}`;
+            const percent = (answeredCount / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+        }
+
+        function showFinalScore() {
+            const scoreBox = document.getElementById('scoreBox');
+            const scoreText = document.getElementById('finalScoreText');
+            const scoreTitle = document.getElementById('scoreTitle');
+            const scoreDesc = document.getElementById('scoreDesc');
+
+            scoreBox.style.display = 'block';
+            scoreText.innerText = `${score}/${questions.length}`;
+
+            if (score >= 9) {
+                scoreTitle.innerText = "ممتاز جداً! أداء أسطوري 🌟";
+                scoreDesc.innerText = "أحسنت! لقد أتقنت درس نظرية فيثاغورس بالكامل.";
+            } else if (score >= 7) {
+                scoreTitle.innerText = "جيد جداً! 👏";
+                scoreDesc.innerText = "مستوى رائع، راجع الأسئلة التي أخطأت فيها لتصل للدرجة الكاملة.";
+            } else {
+                scoreTitle.innerText = "تحتاج إلى مراجعة بسيطة 📚";
+                scoreDesc.innerText = "راجع أمثلة الدرس والحاسبة التفاعلية بالأعلى ثم أعد المحاولة.";
+            }
+
+            scoreBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تشغيل الاختبار عند تحميل الصفحة
+        renderQuiz();
+    </script>
+</body>
+</html>
